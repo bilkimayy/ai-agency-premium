@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Status - Ready</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom smooth transition/animations */
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+        /* Custom scrollbar for list container */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col items-center justify-start sm:justify-center overflow-y-auto py-8 sm:py-12 relative selection:bg-blue-500 selection:text-white">
+
+    <!-- Decorative Background Glows -->
+    <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blue-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <!-- Main Container -->
+    <div class="z-10 w-full max-w-md px-6">
+        <!-- Glassmorphism Card -->
+        <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-8 shadow-2xl transition-all duration-300 hover:border-blue-500/50 hover:shadow-blue-500/10">
+            
+            <!-- Icon / Status Badge -->
+            <div class="flex justify-center mb-6">
+                <div class="relative flex items-center justify-center w-16 h-16 bg-blue-500/10 rounded-full border border-blue-500/30 text-blue-400">
+                    <!-- Outer pulsating ring -->
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-20 animate-ping"></span>
+                    <!-- Inner Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 animate-pulse-slow">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.63 3.18a14.98 14.98 0 0 0-6.15 12.13c1.78.07 3.56-.27 5.17-1M15.59 14.37a6 6 0 0 0-5.84-7.38v4.8m5.84 2.58L10.75 19.75M9.75 14.75 4.75 19.75M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Header / Message -->
+            <div class="text-center space-y-3">
+                <span class="text-xs font-semibold tracking-widest text-blue-400 uppercase bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+                    Mitra Portal
+                </span>
+                
+                <!-- Main Requested Text -->
+                <h1 id="mission-text" class="text-2xl sm:text-3xl font-extrabold text-blue-500 tracking-tight leading-tight pt-2 transition-all duration-500 ease-out transform opacity-100 scale-100">
+                    Ayo jadi mitra di Pintu Grosir
+                </h1>
+                
+                <p id="mission-desc" class="text-slate-400 text-sm max-w-xs mx-auto transition-all duration-500 ease-out transform opacity-100 scale-100">
+                    klik start untuk mulai jadi mitra
+                </p>
+            </div>
+
+            <!-- Action Button for Interaction -->
+            <div class="mt-8 flex justify-center">
+                <button id="start-btn" onclick="launchMessage()" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg text-sm transition-all duration-200 transform active:scale-95 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 flex items-center gap-2 group">
+                    <span>Start</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Glassmorphism Card for Grosir Items (Indigo Theme) -->
+        <div id="grosir-card" class="hidden opacity-0 translate-y-4 transition-all duration-500 ease-out bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-6 shadow-2xl hover:border-indigo-500/50 hover:shadow-indigo-500/10 mt-6">
+            <h2 class="text-lg font-bold text-indigo-400 tracking-wide mb-4">Manajemen Barang Grosir</h2>
+            
+            <div class="space-y-4">
+                <!-- Product Name -->
+                <div>
+                    <label for="item-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nama Barang Grosir</label>
+                    <input type="text" id="item-input" placeholder="Masukkan nama barang..." class="w-full px-4 py-2.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/30 transition-all duration-200" onkeydown="handleKeyPress(event)">
+                </div>
+
+                <!-- Capacity & Duration Limit Grid -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-2">
+                        <label for="item-capacity" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Batas Kapasitas (Pack)</label>
+                        <input type="number" id="item-capacity" min="1" placeholder="Contoh: 7000" class="w-full px-4 py-2.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/30 transition-all duration-200" onkeydown="handleKeyPress(event)">
+                    </div>
+                    <div>
+                        <label for="item-duration" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Durasi</label>
+                        <select id="item-duration" class="w-full px-3 py-2.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/30 transition-all duration-200 text-sm">
+                            <option value="Hari" class="bg-slate-900">/ Hari</option>
+                            <option value="Minggu" class="bg-slate-900">/ Minggu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Description -->
+                <div>
+                    <label for="item-desc" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Deskripsi Produk</label>
+                    <textarea id="item-desc" rows="3" placeholder="Deskripsikan produk grosir Anda..." class="w-full px-4 py-2.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/30 transition-all duration-200 text-sm resize-none"></textarea>
+                </div>
+
+                <!-- Product Image Input & Custom Dropzone -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Foto Produk</label>
+                    <div id="image-dropzone" onclick="document.getElementById('item-image').click()" class="border border-dashed border-slate-800 hover:border-indigo-500/50 rounded-xl p-4 text-center cursor-pointer bg-slate-950/20 hover:bg-slate-950/40 transition-all duration-200 flex flex-col items-center justify-center gap-1.5 group/dropzone">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-slate-500 group-hover/dropzone:text-indigo-400 transition-colors">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a6 6 0 0 1 8.486 0L21.75 15.75m-18-13.5h18.75c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25H2.25A2.25 2.25 0 0 1 0 18V3.375c0-.621.504-1.125 1.125-1.125Z" />
+                        </svg>
+                        <span id="dropzone-text" class="text-xs text-slate-400 font-medium">Klik untuk unggah foto produk</span>
+                        <span class="text-[10px] text-slate-500">Maks. ukuran 2MB (Format gambar)</span>
+                        <input type="file" id="item-image" accept="image/*" class="hidden" onchange="previewImage(event)">
+                    </div>
+                    <!-- Image Preview Area -->
+                    <div id="image-preview-container" class="hidden mt-2 flex items-center gap-3 bg-slate-950/40 border border-slate-800 p-2 rounded-xl">
+                        <img id="image-preview" src="#" alt="Preview" class="w-12 h-12 object-cover rounded-lg border border-slate-800">
+                        <div class="flex-1 min-w-0">
+                            <p id="preview-filename" class="text-xs font-semibold text-slate-300 truncate">filename.jpg</p>
+                            <p id="preview-filesize" class="text-[10px] text-slate-500">0 KB</p>
+                        </div>
+                        <button type="button" onclick="clearImage(event)" class="text-slate-500 hover:text-rose-400 p-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="addItem()" class="w-full px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl text-sm transition-all duration-200 transform active:scale-[0.98] shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30 flex items-center justify-center gap-2 group mt-2">
+                    <span>Tambah Barang</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transition-transform duration-200 group-hover:scale-110">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- List Section -->
+            <div class="mt-6 border-t border-slate-800/60 pt-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Daftar Barang</h3>
+                <div id="items-list" class="space-y-3 max-h-80 overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Empty State -->
+                    <div id="empty-state" class="text-center py-6 text-slate-500 text-xs italic">
+                        Belum ada barang grosir ditambahkan.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Click interaction effect script -->
+    <script>
+        function launchMessage() {
+            const textEl = document.getElementById('mission-text');
+            const descEl = document.getElementById('mission-desc');
+            const btnEl = document.getElementById('start-btn');
+            
+            if (btnEl.disabled) return;
+            btnEl.disabled = true;
+            
+            // Step 1: Fade out & scale down slightly
+            textEl.classList.remove('opacity-100', 'scale-100');
+            textEl.classList.add('opacity-0', 'scale-95');
+            descEl.classList.remove('opacity-100', 'scale-100');
+            descEl.classList.add('opacity-0', 'scale-95');
+            
+            // Animate button slightly during click
+            btnEl.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                // Step 2: Change text
+                textEl.textContent = 'Cie ada yang udah jadi mitra';
+                descEl.textContent = 'Ayo masukkan barang yang bisa kamu supply ke menu dibawah ini';
+                
+                // Step 3: Fade in & scale back to normal
+                textEl.classList.remove('opacity-0', 'scale-95');
+                textEl.classList.add('opacity-100', 'scale-100');
+                descEl.classList.remove('opacity-0', 'scale-95');
+                descEl.classList.add('opacity-100', 'scale-100');
+                
+                // Update button text and style to active emerald green
+                btnEl.innerHTML = `
+                    <span>Running</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 text-emerald-400 animate-pulse">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                `;
+                btnEl.className = "px-6 py-2.5 bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-medium rounded-lg text-sm flex items-center gap-2 cursor-default transition-all duration-300 shadow-lg shadow-emerald-500/10";
+                
+                // Reveal Grosir card with animation
+                const cardEl = document.getElementById('grosir-card');
+                cardEl.classList.remove('hidden');
+                // Trigger layout reflow to enable transition
+                void cardEl.offsetWidth;
+                cardEl.classList.remove('opacity-0', 'translate-y-4');
+                cardEl.classList.add('opacity-100', 'translate-y-0');
+            }, 300);
+        }
+
+        // --- Image Preview & State Handlers ---
+        let selectedImageBase64 = '';
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Ukuran gambar terlalu besar! Maksimal 2MB.");
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                selectedImageBase64 = e.target.result;
+                
+                document.getElementById('image-preview').src = selectedImageBase64;
+                document.getElementById('preview-filename').textContent = file.name;
+                document.getElementById('preview-filesize').textContent = formatBytes(file.size);
+                
+                document.getElementById('image-preview-container').classList.remove('hidden');
+                document.getElementById('image-dropzone').classList.add('hidden');
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage(event) {
+            if (event) event.stopPropagation();
+            selectedImageBase64 = '';
+            document.getElementById('item-image').value = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+            document.getElementById('image-dropzone').classList.remove('hidden');
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // --- Grosir Item Management Logic ---
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                addItem();
+            }
+        }
+
+        function addItem() {
+            const nameInput = document.getElementById('item-input');
+            const capacityInput = document.getElementById('item-capacity');
+            const durationInput = document.getElementById('item-duration');
+            const descInput = document.getElementById('item-desc');
+            
+            const listEl = document.getElementById('items-list');
+            const emptyEl = document.getElementById('empty-state');
+            
+            const itemName = nameInput.value.trim();
+            const itemCapacity = capacityInput.value.trim();
+            const itemDuration = durationInput.value;
+            const itemDesc = descInput.value.trim();
+            
+            let hasError = false;
+            
+            if (!itemName) {
+                flashError(nameInput);
+                hasError = true;
+            }
+            if (!itemCapacity || isNaN(itemCapacity) || Number(itemCapacity) <= 0) {
+                flashError(capacityInput);
+                hasError = true;
+            }
+            if (!itemDesc) {
+                flashError(descInput);
+                hasError = true;
+            }
+            
+            if (hasError) return;
+            
+            // Hide empty state if visible
+            if (emptyEl && emptyEl.style.display !== 'none') {
+                emptyEl.style.display = 'none';
+            }
+            
+            // Create list item element
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'flex gap-4 p-4 bg-slate-950/40 border border-slate-800/50 rounded-xl hover:border-indigo-500/20 transition-all duration-200 animate-fade-in relative group/item';
+            
+            let imageHTML = '';
+            if (selectedImageBase64) {
+                imageHTML = `<img src="${selectedImageBase64}" class="w-full h-full object-cover">`;
+            } else {
+                imageHTML = `
+                    <div class="w-full h-full bg-slate-900/80 flex items-center justify-center text-indigo-400/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a6 6 0 0 1 8.486 0L21.75 15.75m-18-13.5h18.75c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25H2.25A2.25 2.25 0 0 1 0 18V3.375c0-.621.504-1.125 1.125-1.125Z" />
+                        </svg>
+                    </div>
+                `;
+            }
+            
+            itemDiv.innerHTML = `
+                <!-- Image Preview -->
+                <div class="w-16 h-16 rounded-lg border border-slate-800 overflow-hidden flex-shrink-0 flex items-center justify-center bg-slate-900">
+                    ${imageHTML}
+                </div>
+                <!-- Info -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-slate-200 text-sm truncate leading-tight">${escapeHTML(itemName)}</h4>
+                        <p class="text-xs font-semibold text-indigo-400 mt-0.5">
+                            Max Supply: ${Number(itemCapacity).toLocaleString()} pack / ${itemDuration}
+                        </p>
+                    </div>
+                    <p class="text-xs text-slate-400 line-clamp-1 mt-1 leading-relaxed">${escapeHTML(itemDesc)}</p>
+                </div>
+                <!-- Delete Button -->
+                <button class="delete-btn absolute top-3 right-3 text-slate-500 hover:text-rose-400 transition-colors p-1" title="Hapus Barang">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.34 6m-4.78 0L9 9m4.77-3.07 1.76-1.761a1.65 1.65 0 0 0-1.82-2.31c-1.12.02-2.22.09-3.3.2L7.26 5.87m8.59-1.31a8.96 8.96 0 0 1 3.28 1.23a1.65 1.65 0 0 0-1.82 2.31M19.5 8.25v11.25a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V8.25m15 0a8.96 8.96 0 0 0-3.28-1.23" />
+                    </svg>
+                </button>
+            `;
+            
+            // Attach delete listener
+            const deleteBtn = itemDiv.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', () => {
+                // Fade out transition
+                itemDiv.style.animation = 'fadeOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+                
+                setTimeout(() => {
+                    itemDiv.remove();
+                    
+                    // Show empty state if list is empty
+                    const remainingItems = listEl.querySelectorAll('.animate-fade-in');
+                    if (remainingItems.length === 0) {
+                        const emptyEl = document.getElementById('empty-state');
+                        if (emptyEl) {
+                            emptyEl.style.display = 'block';
+                        }
+                    }
+                }, 250);
+            });
+
+            listEl.appendChild(itemDiv);
+            
+            // Reset fields
+            nameInput.value = '';
+            capacityInput.value = '';
+            durationInput.selectedIndex = 0;
+            descInput.value = '';
+            clearImage();
+            
+            nameInput.focus();
+        }
+
+        function flashError(element) {
+            element.classList.remove('border-slate-800');
+            element.classList.add('border-rose-500/50', 'ring-1', 'ring-rose-500/20');
+            setTimeout(() => {
+                element.classList.remove('border-rose-500/50', 'ring-1', 'ring-rose-500/20');
+                element.classList.add('border-slate-800');
+            }, 1000);
+        }
+        
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
